@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Opik Documentation</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="page">
+
+<header class="top-header">
+    <h1>OPIK by Comet</h1>
+</header>
+
+<section class="section">
+    <h2>Introduction</h2>
+    <p>
+        Opik is an open-source logging, debugging, and optimization platform
+        for AI agents and LLM applications.
+    </p>
+    <p>
+        It helps developers trace, monitor, and evaluate LLM-powered workflows such as
+        chatbots, Retrieval-Augmented Generation (RAG) systems, and agent-based pipelines.
+    </p>
+</section>
+
+<section class="section">
+    <h2>Core Features</h2>
+    <div class="pill-list">
+        <span>LLM Observability</span>
+        <span>Evaluation</span>
+        <span>Prompt Engineering</span>
+        <span>Agent Optimization</span>
+    </div>
+</section>
+
+<section class="section">
+    <h2>1. LLM Observability with Opik</h2>
+
+    <p>
+        LLM Observability in Opik refers to the ability to trace, monitor, and inspect every step
+        of an LLM-powered workflow. This includes model responses, tool calls, intermediate
+        states, errors, and execution time.
+    </p>
+
+    <p>
+        Without observability, debugging becomes guesswork. Opik makes LLM behavior transparent.
+    </p>
+
+    <p>
+        With observability, Opik captures system instructions, user inputs, and model outputs
+        together in a structured format.
+    </p>
+
+    <h3>Each request to the FastAPI endpoint creates</h3>
+    <ul>
+        <li>A unique trace ID</li>
+        <li>Structured logs for every agent step</li>
+        <li>Stored inputs and outputs at each stage</li>
+    </ul>
+
+    <h3>Trace</h3>
+    <ul>
+        <li>A trace represents a single execution of an LLM workflow</li>
+        <li>A trace is composed of spans and metadata</li>
+        <li>Every API request records the full lifecycle of the workflow</li>
+    </ul>
+
+    <img id="trace-image" class="landscape" src="../document/images/trace.png" alt="" />
+
+    <h3>Span</h3>
+    <ul>
+        <li>A span represents a single logical operation within a trace</li>
+        <li>Inputs, outputs, and metadata are captured per span</li>
+    </ul>
+    <img id="span-image" class="landscape" src="../document/images/span.png" alt="" />
+
+    <p>
+        The <code>gen_ai.input.messages</code> section shows both system and user messages.
+        Opik separately records <code>gen_ai.system_instructions</code>.
+    </p>
+
+    <p>
+        Metadata such as agent ID, provider name, and request parameters provide full traceability.
+    </p>
+    <img id="trace-image" class="landscape" src="../document/images/output_msgs.png" alt="" />
+    <h3>Error Observability</h3>
+    <ul>
+        <li>Errors are captured across the entire workflow</li>
+        <li>Each error includes type, message, status, and execution context</li>
+    </ul>
+    <img id="trace-image" class="landscape" src="../document/images/error_obs.png" alt="" />
+    <h3>Threads</h3>
+    <ul>
+        <li>Threads group related traces into a single logical conversation</li>
+        <li>Essential for chatbots and multi-turn agent workflows</li>
+    </ul>
+    <img id="trace-image" class="landscape" src="../document/images/threads.png" alt="" />
+</section>
+
+<section class="section">
+    <h2>2. Evaluation in Opik</h2>
+
+    <p>
+        Opik Evaluation enables teams to assess how an agent behaves across different datasets
+        and inputs.
+    </p>
+
+    <p>
+        Performance is measured using defined evaluation metrics such as correctness,
+        consistency, and output quality.
+    </p>
+
+    <h3>Evaluation Steps</h3>
+    <ol>
+        <li>Add tracing to your LLM application</li>
+        <li>Define the evaluation task</li>
+        <li>Choose the dataset</li>
+        <li>Select evaluation metrics</li>
+        <li>Create and run the evaluation experiment</li>
+    </ol>
+
+    <div class="code-box">
+        <div class="code-title">Define Evaluation Task</div>
+        <pre><code>
+def evaluation_task(x):
+    blog = x["input"]
+    aggregated = asyncio.run(run_pipeline(blog))
+    output_text = f"""
+        VIDEO SCRIPT: {aggregated.video_script}
+        INSTAGRAM CAPTION: {aggregated.instagram_caption}
+        LINKEDIN POST: {aggregated.linkedin_post}
+    """
+    return {
+        "input": blog,
+        "output": output_text
+    }
+        </code></pre>
+    </div>
+    <div class="code-box">
+        <div class="code-title">Add datasets</div>
+        <pre><code>
+dataset = client.get_or_create_dataset( 
+
+    name="blog-to-social-content-eval" 
+
+) 
+
+blog1 = """The Growing Impact of Football Academies on Player Development.... 
+
+blog2 = """How Grassroots Cricket Builds Champions...... 
+
+dataset.insert([ 
+
+    {"input": blog1}, 
+
+    {"input": blog2}, 
+
+]) 
+        </code></pre>
+    </div>
+    <img id="trace-image" class="landscape" src="../document/images/add_dataset.png" alt="" />
+    <div class="code-box">
+        <div class="code-title">Initialize Metrics</div>
+        <pre><code>
+metrics = [ 
+
+    RegexMatch( 
+
+        regex=r"(#\w+\s*){3,}", 
+
+        name="minimum_hashtags_check" 
+
+    ), 
+
+    Readability(), 
+
+    Tone(name="basic_tone_check") 
+
+] 
+        </code></pre>
+    </div>
+    <div class="code-box">
+        <div class="code-title">Create Evaluation</div>
+        <pre><code>
+evaluation = evaluate( 
+
+    dataset=dataset, 
+
+    task=evaluation_task, 
+
+    scoring_metrics=metrics, 
+
+    experiment_config={ 
+
+        "pipeline": "blog_to_social", 
+
+        "version": "v2-heuristic-only" 
+
+    } 
+
+)  
+        </code></pre>
+    </div>
+    <h3>Evaluation experiment results</h3>
+    <img id="trace-image" class="landscape" src="../document/images/result1.png" alt="" />
+    <img id="trace-image" class="landscape" src="../document/images/result2.png" alt="" />
+</section>
+
+<section class="section">
+    <h2>4. Prompt Engineering in Opik</h2>
+
+    <p>
+        Opik provides a prompt library to create, manage, and version prompts.
+    </p>
+
+    <div class="code-box">
+        <div class="code-title">Creating a Prompt</div>
+        <pre><code>
+import opik 
+
+# Create a new Prompt instance 
+
+prompt = opik.Prompt( 
+
+  name="prompt-resume-job-understanding", 
+
+  prompt="How can I assist you today?" 
+
+) 
+
+# Format the prompt with the given parameters 
+
+formatted_prompt = prompt.format() 
+
+print(formatted_prompt) 
+        </code></pre>
+    </div>
+    <h3>The prompt will now be stored in the library and versioned: </h3>
+    <img id="trace-image" class="landscape" src="../document/images/prompts.png" alt="" />
+
+
+    <div class="code-box">
+        <div class="code-title">Getting a Prompt</div>
+        <pre><code>
+import opik 
+
+client = opik.Opik() 
+
+# Get the most recent version of a prompt 
+
+prompt = client.get_prompt(name="prompt-resume-job-understanding") 
+
+# Read metadata from the most recent version of a prompt 
+
+print(prompt.metadata)
+
+formatted_prompt = prompt.format({"name": "Alice", "location": "Wonderland"}) 
+
+print(formatted_prompt)  
+        </code></pre>
+    </div>
+    <h3>Prompt Playground allows us to test prompts on dataset using GPT models. </h3>
+    <img id="trace-image" class="landscape" src="../document/images/playground.png" alt="" />
+</section>
+
+<section class="section">
+    <h2>5. Agent Optimization in Opik</h2>
+
+    <p>
+        Agent Optimization in Opik is a feature that helps you automatically improve the performance of your prompts and agent workflows by using smart optimization algorithms 
+Opik’s Agent Optimizer follows a three-step loop: 
+    </p>
+    <p><strong>1. Prepare your data and metrics</strong></p>
+
+    <p>Provide a dataset of examples and a metric to evaluate performance</p>
+    <p>(e.g., correctness, relevance, or custom business criteria) </p>
+
+    <div class="code-box">
+        <pre><code>
+client = opik.Opik()  
+dataset = client.get_or_create_dataset(name="scoring-agent-prompt-optimization-dataset") 
+input1 = ..... 
+output1 =..... 
+" 
+dataset.insert([ 
+    {"question": input1, "answer": output1}, 
+]) 
+prompt = ChatPrompt(messages=[ 
+        {"role": "system", "content": formatted_prompt}, 
+        {"role": "user", "content": input1}, 
+    ] 
+    , model=("openrouter/mistralai/devstral-2512:free")) 
+        </code></pre>
+    </div>
+    <p><strong>2.Choose an optimizer algorithm</strong></p>
+    <p>Opik supports multiple optimization strategies</p>
+    <p>(algorithms: MetaPrompt Optimization, HRPO, Evolutionary Optimization, GEPA etc)</p>
+    <div class="code-box">
+        <pre><code>
+optimizer = HRPO( 
+    model="openrouter/mistralai/devstral-2512:free", 
+    n_threads=8, 
+    max_parallel_batches=5, 
+    seed=42, 
+    model_parameters={"temperature": 0.7} 
+)  
+        </code></pre>
+    </div>
+    <p>After optimization: </p>
+    <ul>
+        <li>If a better prompt exists → Opik returns the best-performing prompt </li>
+        <li>If no improvement is found → Opik reports that no prompt change is needed </li>
+    </ul>
+    <p>All evaluations are backed by trace data and visible in the Opik dashboard. </p>
+    <img id="trace-image" class="landscape" src="../document/images/agent_opti.png" alt="" />
+</section>
+
+<footer>
+    <p>Opik Documentation • Professional Technical Reference</p>
+</footer>
+
+</div>
+</body>
+</html>

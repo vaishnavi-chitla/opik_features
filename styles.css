@@ -1,0 +1,171 @@
+:root {
+    --bg-page: #f5f4f2;
+    --bg-section: #fffaf7; /* slightly warm section background */
+    --text-main: #2e2e2e;
+    --text-muted: #6b6b6b;
+    --accent: #c26d3a;       /* muted orange */
+    --accent-soft: #f3e7df;
+    --border-soft: #ddd6cf;
+    --accent-strong: #b85a2b; /* stronger orange for small accents */
+    --code-bg: #f6f7f9; /* lighter code background */
+    --code-text: #1e1e1e; /* dark code text for readability */
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg-page);
+    font-family: "Inter", system-ui, sans-serif;
+    color: var(--text-main);
+    line-height: 1.65;
+}
+
+.page {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+.top-header {
+    background: var(--accent-soft);
+    border-radius: 14px;
+    padding: 2.5rem 2rem;
+    margin-bottom: 2rem;
+}
+
+.top-header h1 {
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+.top-header p {
+    margin-top: 0.5rem;
+    color: var(--text-muted);
+}
+
+.section {
+    background-color: var(--bg-section);
+    border-radius: 14px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border: 1px solid var(--border-soft);
+}
+
+.section h2 {
+    margin-top: 0;
+    color: var(--accent);
+}
+
+.section h3 {
+    margin-top: 1.5rem;
+}
+
+ul, ol {
+    padding-left: 1.2rem;
+}
+
+li {
+    margin-bottom: 0.5rem;
+}
+
+.pill-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    counter-reset: feature;
+}
+
+.pill-list span {
+    background-color: var(--accent-soft);
+    padding: 0.55rem 0.8rem 0.55rem 2.6rem;
+    border-radius: 8px;
+    font-size: 1.05rem;
+    position: relative;
+    color: var(--text-main);
+}
+
+.pill-list span::before {
+    counter-increment: feature;
+    content: counter(feature) ".";
+    position: absolute;
+    left: 0.6rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1.6rem;
+    height: 1.6rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent-strong);
+    color: #fff;
+    border-radius: 50%;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+code {
+    background-color: #f1f1f1;
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+}
+
+.code-box {
+    margin-top: 1.5rem;
+    border-radius: 0;
+    overflow: hidden;
+    border: 1px solid var(--border-soft);
+}
+
+.code-title {
+    background-color: #f1f1f1;
+    color: var(--text-main);
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    border-radius: 0;
+}
+
+pre {
+    margin: 0;
+    background-color: var(--code-bg);
+    color: var(--code-text);
+    padding: 1.2rem;
+    overflow-x: auto;
+    border-radius: 0;
+}
+
+pre code {
+    background: none;
+    padding: 0;
+}
+
+footer {
+    text-align: center;
+    margin: 3rem 0 1rem;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+/* Landscape image used after the Trace section - show full image without cropping */
+.landscape {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    margin: 1rem auto;
+    border-radius: 8px;
+    border: 1px solid var(--border-soft);
+    background-color: #f8f6f4;
+    padding: 0.25rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    max-height: 60vh;
+}
+
+/* Option (explicit): if you ever want cropping behavior, add `landscape--crop` */
+.landscape--crop {
+    object-fit: cover;
+}
