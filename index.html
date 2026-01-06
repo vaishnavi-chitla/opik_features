@@ -68,14 +68,14 @@
         <li>Every API request records the full lifecycle of the workflow</li>
     </ul>
 
-    <img id="trace-image" class="landscape" src="../document/images/trace.png" alt="" />
+    <img id="trace-image" class="landscape" src="images/trace.png" alt="" />
 
     <h3>Span</h3>
     <ul>
         <li>A span represents a single logical operation within a trace</li>
         <li>Inputs, outputs, and metadata are captured per span</li>
     </ul>
-    <img id="span-image" class="landscape" src="../document/images/span.png" alt="" />
+    <img id="span-image" class="landscape" src="images/span.png" alt="" />
 
     <p>
         The <code>gen_ai.input.messages</code> section shows both system and user messages.
@@ -85,19 +85,19 @@
     <p>
         Metadata such as agent ID, provider name, and request parameters provide full traceability.
     </p>
-    <img id="trace-image" class="landscape" src="../document/images/output_msgs.png" alt="" />
+    <img id="trace-image" class="landscape" src="images/output_msgs.png" alt="" />
     <h3>Error Observability</h3>
     <ul>
         <li>Errors are captured across the entire workflow</li>
         <li>Each error includes type, message, status, and execution context</li>
     </ul>
-    <img id="trace-image" class="landscape" src="../document/images/error_obs.png" alt="" />
+    <img id="trace-image" class="landscape" src="images/error_obs.png" alt="" />
     <h3>Threads</h3>
     <ul>
         <li>Threads group related traces into a single logical conversation</li>
         <li>Essential for chatbots and multi-turn agent workflows</li>
     </ul>
-    <img id="trace-image" class="landscape" src="../document/images/threads.png" alt="" />
+    <img id="trace-image" class="landscape" src="images/threads.png" alt="" />
 </section>
 
 <section class="section">
@@ -161,7 +161,7 @@ dataset.insert([
 ]) 
         </code></pre>
     </div>
-    <img id="trace-image" class="landscape" src="../document/images/add_dataset.png" alt="" />
+    <img id="trace-image" class="landscape" src="images/add_dataset.png" alt="" />
     <div class="code-box">
         <div class="code-title">Initialize Metrics</div>
         <pre><code>
@@ -205,8 +205,8 @@ evaluation = evaluate(
         </code></pre>
     </div>
     <h3>Evaluation experiment results</h3>
-    <img id="trace-image" class="landscape" src="../document/images/result1.png" alt="" />
-    <img id="trace-image" class="landscape" src="../document/images/result2.png" alt="" />
+    <img id="trace-image" class="landscape" src="images/result1.png" alt="" />
+    <img id="trace-image" class="landscape" src="images/result2.png" alt="" />
 </section>
 
 <section class="section">
@@ -239,7 +239,7 @@ print(formatted_prompt)
         </code></pre>
     </div>
     <h3>The prompt will now be stored in the library and versioned: </h3>
-    <img id="trace-image" class="landscape" src="../document/images/prompts.png" alt="" />
+    <img id="trace-image" class="landscape" src="images/prompts.png" alt="" />
 
 
     <div class="code-box">
@@ -263,7 +263,7 @@ print(formatted_prompt)
         </code></pre>
     </div>
     <h3>Prompt Playground allows us to test prompts on dataset using GPT models. </h3>
-    <img id="trace-image" class="landscape" src="../document/images/playground.png" alt="" />
+    <img id="trace-image" class="landscape" src="images/playground.png" alt="" />
 </section>
 
 <section class="section">
@@ -315,7 +315,7 @@ optimizer = HRPO(
         <li>If no improvement is found → Opik reports that no prompt change is needed </li>
     </ul>
     <p>All evaluations are backed by trace data and visible in the Opik dashboard. </p>
-    <img id="trace-image" class="landscape" src="../document/images/agent_opti.png" alt="" />
+    <img id="trace-image" class="landscape" src="images/agent_opti.png" alt="" />
 </section>
 
 <footer>
@@ -325,3 +325,4 @@ optimizer = HRPO(
 </div>
 </body>
 </html>
+
